@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prediction</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<nav><div class="brand">💧 AquaTrace</div><div><a href="/">Home</a><a href="/dataset.html">Dataset</a><a href="/prediction.html">Prediction</a><a href="/results.html">Results</a><a href="/about.html">About</a></div></nav>
+<main class="container">
+<div class="card"><h1>Manual Prediction</h1><p class="small">Choose a machine learning model and enter all eight water quality parameters to generate a prediction.</p>
+<form id="predictionForm">
+<div class="model-select-wrap" style="margin-bottom: 20px;">
+<label for="modelSelect" style="display:block; font-weight:bold; margin-bottom:8px; color:var(--heading);">Select Prediction Model:</label>
+<select id="modelSelect" name="model" style="width:100%; padding:12px 14px; border-radius:8px; border:1.5px solid var(--border); font-size:15px; background:#fff; color:var(--text); outline:none;">
+<optgroup label="── Water Quality Index (WQI) Regression Models ──">
+<option value="Random Forest Regressor" selected>Random Forest Regressor (WQI)</option>
+<option value="Linear Regression">Linear Regression (WQI)</option>
+<option value="SVR">Support Vector Regressor / SVR (WQI)</option>
+<option value="XGBoost Regressor">XGBoost Regressor (WQI)</option>
+</optgroup>
+<optgroup label="── Water Potability Classification Models ──">
+<option value="Decision Tree">Decision Tree (Potability)</option>
+<option value="Random Forest Classifier">Random Forest Classifier (Potability)</option>
+<option value="Logistic Regression">Logistic Regression (Potability)</option>
+<option value="SVM">Support Vector Machine / SVM (Potability)</option>
+<option value="Gradient Boosting Classifier">Gradient Boosting Classifier (Potability)</option>
+<option value="XGBoost Classifier">XGBoost Classifier (Potability)</option>
+</optgroup>
+<optgroup label="── Combined Models (Both WQI & Potability) ──">
+<option value="Random Forest">Random Forest (WQI + Potability)</option>
+<option value="XGBoost">XGBoost (WQI + Potability)</option>
+</optgroup>
+</select>
+<small style="display:block; margin-top:6px; color:var(--muted);">Select the specific machine learning model you want to use for prediction.</small>
+</div>
+<div class="form-grid" id="fields"></div>
+<button class="btn" type="submit" style="margin-top:16px;">Predict</button><button class="btn secondary" id="clearManualBtn" type="button" style="margin-top:16px; margin-left:8px;">Clear</button></form>
+<div id="predictionResult"></div></div>
+<div class="card"><h2>CSV / Excel Prediction</h2><p class="small">Required columns: pH, DO, BOD, COD, TDS, EC, nitrate nitrogen and turbidity using the exact project column names.</p>
+<div class="model-select-wrap" style="margin-bottom: 16px;">
+<label for="uploadModelSelect" style="display:block; font-weight:bold; margin-bottom:8px; color:var(--heading);">Select Prediction Model for File Evaluation:</label>
+<select id="uploadModelSelect" name="uploadModel" style="width:100%; padding:12px 14px; border-radius:8px; border:1.5px solid var(--border); font-size:15px; background:#fff; color:var(--text); outline:none;">
+<optgroup label="── Water Quality Index (WQI) Regression Models ──">
+<option value="Random Forest Regressor" selected>Random Forest Regressor (WQI)</option>
+<option value="Linear Regression">Linear Regression (WQI)</option>
+<option value="SVR">Support Vector Regressor / SVR (WQI)</option>
+<option value="XGBoost Regressor">XGBoost Regressor (WQI)</option>
+</optgroup>
+<optgroup label="── Water Potability Classification Models ──">
+<option value="Decision Tree">Decision Tree (Potability)</option>
+<option value="Random Forest Classifier">Random Forest Classifier (Potability)</option>
+<option value="Logistic Regression">Logistic Regression (Potability)</option>
+<option value="SVM">Support Vector Machine / SVM (Potability)</option>
+<option value="Gradient Boosting Classifier">Gradient Boosting Classifier (Potability)</option>
+<option value="XGBoost Classifier">XGBoost Classifier (Potability)</option>
+</optgroup>
+<optgroup label="── Combined Models (Both WQI & Potability) ──">
+<option value="Random Forest">Random Forest (WQI + Potability)</option>
+<option value="XGBoost">XGBoost (WQI + Potability)</option>
+</optgroup>
+</select>
+</div>
+<input id="fileInput" type="file" accept=".csv,.xlsx,.xls"><div id="uploadedFileInfo" class="small" style="margin-top:8px;"></div><button id="uploadBtn" class="btn" style="margin-top:12px">Upload & Predict</button><button id="clearUploadBtn" class="btn secondary" type="button" style="margin-top:12px; margin-left:8px;">Clear</button><div id="uploadResult"></div></div>
+</main><script src="/js/prediction.js"></script></body></html>

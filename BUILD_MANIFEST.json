@@ -1,0 +1,66 @@
+{
+  "dataset_shape": [
+    200,
+    35
+  ],
+  "features": [
+    "pH",
+    "Dissolved Oxygen (DO)",
+    "Biochemical Oxygen Demand (BOD)",
+    "Chemical Oxygen Demand (COD)",
+    "Total Dissolved Solids (TDS)",
+    "Electrical Conductivity (EC)",
+    "Nitrate Nitrogen (NO3-N)",
+    "Turbidity"
+  ],
+  "metrics": {
+    "dataset": {
+      "rows": 200,
+      "columns": 35,
+      "training_rows": 160,
+      "testing_rows": 40,
+      "features": [
+        "pH",
+        "Dissolved Oxygen (DO)",
+        "Biochemical Oxygen Demand (BOD)",
+        "Chemical Oxygen Demand (COD)",
+        "Total Dissolved Solids (TDS)",
+        "Electrical Conductivity (EC)",
+        "Nitrate Nitrogen (NO3-N)",
+        "Turbidity"
+      ],
+      "wqi_target": "Water Quality Index (WQI)",
+      "potability_target": "Potability Label"
+    },
+    "wqi_regression": {
+      "MAE": 25.662110350796418,
+      "RMSE": 28.979746876371625,
+      "R2": -0.15748652782553973
+    },
+    "potability_classification": {
+      "accuracy": 0.45,
+      "precision_weighted": 0.45499999999999996,
+      "recall_weighted": 0.45,
+      "f1_weighted": 0.4513784461152882,
+      "class_labels": [
+        0,
+        1
+      ]
+    }
+  },
+  "smoke_prediction": {
+    "pH": 7.685201461094614,
+    "Dissolved Oxygen (DO)": 8.82451598124443,
+    "Biochemical Oxygen Demand (BOD)": 3.389000260553671,
+    "Chemical Oxygen Demand (COD)": 35.3555362508748,
+    "Total Dissolved Solids (TDS)": 514.5000782781012,
+    "Electrical Conductivity (EC)": 782.1554819041107,
+    "Nitrate Nitrogen (NO3-N)": 9.568757614103314,
+    "Turbidity": 66.06578911436272,
+    "Predicted WQI": 25.2504,
+    "Predicted WQI Status": "Excellent",
+    "Predicted Potability": 0,
+    "Potability Confidence": 75.21
+  },
+  "files_created": 32
+}

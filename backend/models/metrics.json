@@ -1,0 +1,73 @@
+{
+  "dataset": {
+    "rows": 200,
+    "columns": 35,
+    "training_rows": 160,
+    "testing_rows": 40,
+    "features": [
+      "pH",
+      "Dissolved Oxygen (DO)",
+      "Biochemical Oxygen Demand (BOD)",
+      "Chemical Oxygen Demand (COD)",
+      "Total Dissolved Solids (TDS)",
+      "Electrical Conductivity (EC)",
+      "Nitrate Nitrogen (NO3-N)",
+      "Turbidity"
+    ],
+    "wqi_target": "Water Quality Index (WQI)",
+    "potability_target": "Potability Label"
+  },
+  "wqi_regression": {
+    "Linear Regression": {
+      "MAE": 24.106464962305502,
+      "RMSE": 27.708218995796617,
+      "R2": -0.05814209603317777
+    },
+    "SVR": {
+      "MAE": 26.01509357800436,
+      "RMSE": 31.515932461368717,
+      "R2": -0.36894844099403645
+    },
+    "Random Forest Regressor": {
+      "MAE": 25.66211035079642,
+      "RMSE": 28.979746876371628,
+      "R2": -0.15748652782553996
+    }
+  },
+  "potability_classification": {
+    "Logistic Regression": {
+      "accuracy": 0.525,
+      "precision_weighted": 0.5274436090225564,
+      "recall_weighted": 0.525,
+      "f1_weighted": 0.5258956631049655
+    },
+    "Decision Tree": {
+      "accuracy": 0.575,
+      "precision_weighted": 0.6006666666666666,
+      "recall_weighted": 0.575,
+      "f1_weighted": 0.5693903205531112
+    },
+    "Random Forest Classifier": {
+      "accuracy": 0.45,
+      "precision_weighted": 0.45499999999999996,
+      "recall_weighted": 0.45,
+      "f1_weighted": 0.4513784461152882
+    },
+    "SVM": {
+      "accuracy": 0.4,
+      "precision_weighted": 0.409375,
+      "recall_weighted": 0.4,
+      "f1_weighted": 0.3954887218045112
+    },
+    "Gradient Boosting Classifier": {
+      "accuracy": 0.5,
+      "precision_weighted": 0.5101010101010102,
+      "recall_weighted": 0.5,
+      "f1_weighted": 0.5
+    }
+  },
+  "best_models": {
+    "wqi": "Linear Regression",
+    "potability": "Decision Tree"
+  }
+}

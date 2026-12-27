@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AquaTrace | Results Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .model-select-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            border: 1.5px solid var(--border);
+        }
+        .model-select-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .model-select-inner h3 {
+            margin: 0 0 4px 0;
+            color: var(--heading);
+            font-size: 19px;
+        }
+        .model-select-inner p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+        .model-dropdown-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .model-dropdown-wrap label {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text);
+            white-space: nowrap;
+        }
+        .model-dropdown {
+            min-width: 300px;
+            padding: 11px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 9px;
+            border: 1.5px solid var(--border);
+            background: #ffffff;
+            color: var(--text);
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .model-dropdown:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.15);
+        }
+        .model-section {
+            margin-top: 25px;
+        }
+        .model-section h2 {
+            margin-bottom: 8px;
+        }
+        .model-section-description {
+            color: #607d8b;
+            margin-bottom: 18px;
+        }
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 20px;
+        }
+        .model-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 119, 182, 0.12);
+        }
+        .model-card h3 {
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+        .model-card p {
+            color: #78909c;
+            font-size: 13px;
+        }
+        .model-table-wrap {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+        .model-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .model-table th,
+        .model-table td {
+            padding: 11px;
+            text-align: left;
+            border-bottom: 1px solid #e5eef3;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        .model-table th {
+            background: #eef8fc;
+            color: #174a63;
+        }
+        .model-table tr:hover {
+            background: #f8fcfe;
+        }
+        .best-model {
+            font-weight: bold;
+        }
+        .best-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 20px;
+            background: #e0f7ef;
+            color: #087f5b;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        .metric-good {
+            font-weight: bold;
+        }
+        .performance-box {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f4fbff, #f7fffb);
+            border: 1px solid #d8edf4;
+        }
+        .performance-box h3 {
+            margin-top: 0;
+            color: #174a63;
+        }
+        .performance-box p {
+            margin-bottom: 0;
+            color: #607d8b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-excellent {
+            background: #dff7e8;
+            color: #137333;
+        }
+        .status-good {
+            background: #e4f4ff;
+            color: #1769aa;
+        }
+        .status-poor {
+            background: #fff4d6;
+            color: #9a6700;
+        }
+        .status-very-poor {
+            background: #ffe3e3;
+            color: #b42318;
+        }
+        .status-potable {
+            background: #dff7e8;
+            color: #137333;
+        }
+        .status-not-potable {
+            background: #ffe3e3;
+            color: #b42318;
+        }
+        .model-tag {
+            display: inline-block;
+            background: #e7f6fb;
+            color: #0077b6;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .selected-model-row {
+            background: #e7f6fb !important;
+            box-shadow: inset 4px 0 0 #0077b6;
+        }
+        .selected-model-row td {
+            font-weight: 700;
+        }
+        th.selected-model-col {
+            background: #005f8f !important;
+            color: #ffffff !important;
+        }
+        td.selected-model-col {
+            background: #e7f6fb !important;
+            font-weight: 700;
+        }
+        .selected-chart-card {
+            border: 2.5px solid #0077b6 !important;
+            background: #f2faff !important;
+            box-shadow: 0 10px 28px rgba(0, 119, 182, 0.18) !important;
+        }
+        .all-charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        @media (max-width: 768px) {
+            .model-select-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .model-dropdown-wrap {
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .model-dropdown {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="brand">💧 AquaTrace</div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/dataset.html">Dataset</a>
+        <a href="/prediction.html">Prediction</a>
+        <a href="/results.html">Results</a>
+        <a href="/about.html">About</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>📊 Results Dashboard</h1>
+        <p>Explore water-quality predictions and evaluation metrics across all existing machine-learning models.</p>
+        <div class="actions">
+            <a id="downloadCsvBtn" class="download-btn" href="/api/results/download/csv">⬇ Download CSV</a>
+            <a id="downloadXlsxBtn" class="download-btn secondary" href="/api/results/download/xlsx">⬇ Download Excel</a>
+        </div>
+    </section>
+
+    <!-- STATUS -->
+    <div id="status"></div>
+
+    <!-- SCREENING & RELIABILITY ANALYSIS -->
+    <section id="screeningSection" style="display:none; margin-bottom: 22px;"></section>
+
+    <!-- SUMMARY -->
+    <section class="summary-grid">
+        <div class="summary-card">
+            <div class="summary-icon">🧪</div>
+            <div class="summary-label">Total Samples</div>
+            <div id="totalRows" class="summary-value">—</div>
+            <div class="summary-sub">Predicted water samples</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon" id="card2Icon">💧</div>
+            <div class="summary-label" id="card2Label">Average WQI</div>
+            <div id="card2Value" class="summary-value">—</div>
+            <div class="summary-sub" id="card2Sub">For selected model</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon" id="card3Icon">✅</div>
+            <div class="summary-label" id="card3Label">Potable</div>
+            <div id="card3Value" class="summary-value">—</div>
+            <div class="summary-sub" id="card3Sub">Predicted potable samples</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon" id="card4Icon">⚠️</div>
+            <div class="summary-label" id="card4Label">Not Potable</div>
+            <div id="card4Value" class="summary-value">—</div>
+            <div class="summary-sub" id="card4Sub">Requires attention</div>
+        </div>
+    </section>
+
+    <!-- CHARTS (ALL EXISTING MODELS) -->
+    <section class="model-section" id="chartSection">
+        <h2>📈 Model Prediction Graphs (All Models)</h2>
+        <p class="model-section-description" id="chartSectionDescription">
+            Showing prediction distribution graphs for every existing trained model.
+        </p>
+        <div class="all-charts-grid" id="wqiChartsGrid"></div>
+        <div class="all-charts-grid" id="potChartsGrid"></div>
+    </section>
+
+    <!-- MODEL PERFORMANCE -->
+    <section class="model-section">
+        <h2>🤖 Model Performance (All Models)</h2>
+        <p class="model-section-description" id="perfModelDescription">
+            Showing evaluation metrics for all existing models on held-out test data.
+        </p>
+
+        <div class="model-grid" id="modelGrid">
+            <!-- WQI PERFORMANCE CARD -->
+            <div class="model-card" id="wqiPerfCard">
+                <h3>📊 WQI Regression Performance</h3>
+                <p>Continuous Water Quality Index prediction metrics</p>
+                <div class="model-table-wrap">
+                    <table class="model-table">
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>R²</th>
+                                <th>RMSE</th>
+                                <th>MAE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wqiModelsBody">
+                            <tr><td colspan="4">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- POTABILITY PERFORMANCE CARD -->
+            <div class="model-card" id="potPerfCard">
+                <h3>💧 Potability Classification Performance</h3>
+                <p>Drinking-water potability classification metrics</p>
+                <div class="model-table-wrap">
+                    <table class="model-table">
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Accuracy</th>
+                                <th>Precision</th>
+                                <th>Recall</th>
+                                <th>F1</th>
+                            </tr>
+                        </thead>
+                        <tbody id="potModelsBody">
+                            <tr><td colspan="5">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="performanceBox" class="performance-box"></div>
+    </section>
+
+    <!-- RESULTS TABLE -->
+    <section class="card" style="margin-top: 25px;">
+        <div class="search-row">
+            <div>
+                <h3 style="margin-bottom:5px;">
+                    🔎 Prediction Results (All Models)
+                </h3>
+                <div id="resultCount" style="font-size:13px;color:#78909c;">
+                    No results loaded
+                </div>
+            </div>
+
+            <input id="search" type="search" placeholder="Search results..." autocomplete="off">
+        </div>
+
+        <div id="table" class="table-wrap"></div>
+    </section>
+
+    <div class="footer-note" style="text-align:center; padding:30px 0; color:var(--muted); font-size:13px;">
+        AquaTrace • AI-Powered Water Quality Monitoring
+    </div>
+
+</main>
+
+<script>
+let rows = [];
+let sortColumn = null;
+let sortAscending = true;
+let modelInfo = null;
+let selectedModel = "Random Forest Regressor";
+
+const WQI_MODELS = [
+    "Linear Regression",
+    "SVR",
+    "Random Forest Regressor",
+    "XGBoost Regressor"
+];
+
+const POTABILITY_MODELS = [
+    "Logistic Regression",
+    "Decision Tree",
+    "Random Forest Classifier",
+    "SVM",
+    "Gradient Boosting Classifier",
+    "XGBoost Classifier"
+];
+
+function isWqiModel(name) {
+    const n = (name || "").toLowerCase().trim();
+    return n.includes("regressor") || n === "linear regression" || n === "svr";
+}
+
+function isPotabilityModel(name) {
+    const n = (name || "").toLowerCase().trim();
+    return n.includes("classifier") || n === "logistic regression" || n === "decision tree" || n === "svm";
+}
+
+function isDualModel(name) {
+    const n = (name || "").toLowerCase().trim();
+    return n === "random forest" || n === "xgboost";
+}
+
+function esc(value) {
+    return String(value ?? "")
+        .replace(/[&<>"']/g, function(character) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[character];
+        });
+}
+
+function numberValue(value) {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : null;
+}
+
+function percentage(value) {
+    const n = numberValue(value);
+    if (n === null) return "N/A";
+    return (n * 100).toFixed(2) + "%";
+}
+
+function formatMetric(value) {
+    const n = numberValue(value);
+    if (n === null) return "N/A";
+    return n.toFixed(4);
+}
+
+function getWqiStatus(value) {
+    const wqi = numberValue(value);
+    if (wqi === null) return "Unavailable";
+    if (wqi <= 25) return "Excellent";
+    if (wqi <= 50) return "Good";
+    if (wqi <= 75) return "Poor";
+    if (wqi <= 100) return "Very Poor";
+    return "Unsuitable for Drinking";
+}
+
+function wqiBadge(status) {
+    if (!status || status === "Unavailable") return esc(status || "N/A");
+    let cls = "status-good";
+    if (status === "Excellent") cls = "status-excellent";
+    else if (status === "Good") cls = "status-good";
+    else if (status === "Poor") cls = "status-poor";
+    else if (status === "Very Poor" || status === "Unsuitable for Drinking") cls = "status-very-poor";
+    return `<span class="status-badge ${cls}">${esc(status)}</span>`;
+}
+
+function isHighlightedModel(modelName, targetModel) {
+    const m = (modelName || "").toLowerCase().trim();
+    const t = (targetModel || "").toLowerCase().trim();
+    if (!m || !t) return false;
+    if (m === t) return true;
+    if (t === "random forest" && (m === "random forest regressor" || m === "random forest classifier")) return true;
+    if (t === "xgboost" && (m === "xgboost regressor" || m === "xgboost classifier")) return true;
+    return false;
+}
+
+function getPotabilityStatus(value) {
+    const text = String(value ?? "").trim().toLowerCase();
+    if (text === "1" || text === "true" || text === "potable" || text === "potable water") return "Potable Water";
+    if (text === "0" || text === "false" || text === "not potable" || text === "non-potable" || text === "non-potable water") return "Non-Potable Water";
+    return "Unavailable";
+}
+
+function potabilityBadge(status) {
+    if (status === "Potable" || status === "Potable Water") {
+        return `<span class="status-badge status-potable">💧 Potable Water</span>`;
+    }
+    if (status === "Not Potable" || status === "Non-Potable Water") {
+        return `<span class="status-badge status-not-potable">⚠️ Non-Potable Water</span>`;
+    }
+    return esc(status || "N/A");
+}
+
+function getModelPredictionForRow(row, modelName) {
+    const clean = (modelName || "").trim();
+    let wqi = null;
+    let pot = null;
+    let conf = null;
+
+    // Check direct model-specific column first
+    if (row["WQI - " + clean] !== undefined && row["WQI - " + clean] !== null) {
+        wqi = numberValue(row["WQI - " + clean]);
+    } else if (row["Predicted WQI (" + clean + ")"] !== undefined && row["Predicted WQI (" + clean + ")"] !== null) {
+        wqi = numberValue(row["Predicted WQI (" + clean + ")"]);
+    } else if (clean === "Random Forest" && (row["WQI - Random Forest Regressor"] !== undefined || row["Predicted WQI (Random Forest Regressor)"] !== undefined)) {
+        wqi = numberValue(row["WQI - Random Forest Regressor"] ?? row["Predicted WQI (Random Forest Regressor)"]);
+    } else if (clean === "XGBoost" && (row["WQI - XGBoost Regressor"] !== undefined || row["Predicted WQI (XGBoost Regressor)"] !== undefined)) {
+        wqi = numberValue(row["WQI - XGBoost Regressor"] ?? row["Predicted WQI (XGBoost Regressor)"]);
+    } else if (row["Selected Model"] === clean && row["Predicted WQI"] !== undefined) {
+        wqi = numberValue(row["Predicted WQI"]);
+    } else if (!row["Selected Model"] && isWqiModel(clean) && row["Predicted WQI"] !== undefined) {
+        wqi = numberValue(row["Predicted WQI"]);
+    }
+
+    if (row["Potability - " + clean] !== undefined && row["Potability - " + clean] !== null) {
+        pot = numberValue(row["Potability - " + clean]);
+    } else if (row["Predicted Potability (" + clean + ")"] !== undefined && row["Predicted Potability (" + clean + ")"] !== null) {
+        pot = numberValue(row["Predicted Potability (" + clean + ")"]);
+    } else if (clean === "Random Forest" && (row["Potability - Random Forest Classifier"] !== undefined || row["Predicted Potability (Random Forest Classifier)"] !== undefined)) {
+        pot = numberValue(row["Potability - Random Forest Classifier"] ?? row["Predicted Potability (Random Forest Classifier)"]);
+    } else if (clean === "XGBoost" && (row["Potability - XGBoost Classifier"] !== undefined || row["Predicted Potability (XGBoost Classifier)"] !== undefined)) {
+        pot = numberValue(row["Potability - XGBoost Classifier"] ?? row["Predicted Potability (XGBoost Classifier)"]);
+    } else if (row["Selected Model"] === clean && row["Predicted Potability"] !== undefined) {
+        pot = numberValue(row["Predicted Potability"]);
+        conf = numberValue(row["Potability Confidence"]);
+    } else if (!row["Selected Model"] && isPotabilityModel(clean) && row["Predicted Potability"] !== undefined) {
+        pot = numberValue(row["Predicted Potability"]);
+        conf = numberValue(row["Potability Confidence"]);
+    }
+
+    let wqiStatus = wqi !== null ? getWqiStatus(wqi) : (row["WQI Status (" + clean + ")"] || (row["Selected Model"] === clean ? row["Predicted WQI Status"] : null));
+    let potStatus = pot !== null ? (Number(pot) === 1 ? "Potable Water" : "Non-Potable Water") : (row["Potability Status (" + clean + ")"] || (row["Selected Model"] === clean ? row["Potability Status"] : null));
+
+    return {
+        wqi: wqi,
+        wqiStatus: wqiStatus,
+        potability: pot,
+        potabilityStatus: potStatus,
+        confidence: conf
+    };
+}
+
+function updateDownloadLinks() {
+    const csvBtn = document.getElementById("downloadCsvBtn");
+    const xlsxBtn = document.getElementById("downloadXlsxBtn");
+    if (csvBtn) csvBtn.href = `/api/results/download/csv`;
+    if (xlsxBtn) xlsxBtn.href = `/api/results/download/xlsx`;
+}
+
+function getSummaryWqiModel() {
+    if (isWqiModel(selectedModel) || isDualModel(selectedModel)) return selectedModel;
+    if (rows.length) {
+        for (const m of WQI_MODELS) {
+            if (rows[0]["WQI - " + m] !== undefined) return m;
+        }
+        if (rows[0]["Predicted WQI"] !== undefined) return rows[0]["Selected Model"] || "WQI Model";
+    }
+    return "Random Forest Regressor";
+}
+
+function getSummaryPotModel() {
+    if (isPotabilityModel(selectedModel) || isDualModel(selectedModel)) return selectedModel;
+    if (rows.length) {
+        for (const m of POTABILITY_MODELS) {
+            if (rows[0]["Potability - " + m] !== undefined) return m;
+        }
+        if (rows[0]["Predicted Potability"] !== undefined) return rows[0]["Selected Model"] || "Potability Model";
+    }
+    return "Decision Tree";
+}
+
+function updateSummary() {
+    const total = rows.length;
+    document.getElementById("totalRows").textContent = total;
+
+    const wqiModel = getSummaryWqiModel();
+    const potModel = getSummaryPotModel();
+
+    const card2Icon = document.getElementById("card2Icon");
+    const card2Label = document.getElementById("card2Label");
+    const card2Value = document.getElementById("card2Value");
+    const card2Sub = document.getElementById("card2Sub");
+
+    const card3Icon = document.getElementById("card3Icon");
+    const card3Label = document.getElementById("card3Label");
+    const card3Value = document.getElementById("card3Value");
+    const card3Sub = document.getElementById("card3Sub");
+
+    const card4Icon = document.getElementById("card4Icon");
+    const card4Label = document.getElementById("card4Label");
+    const card4Value = document.getElementById("card4Value");
+    const card4Sub = document.getElementById("card4Sub");
+
+    card2Icon.textContent = "💧";
+    card2Label.textContent = "Average WQI";
+    card2Sub.textContent = wqiModel;
+    const wqiValues = rows.map(r => getModelPredictionForRow(r, wqiModel).wqi).filter(v => v !== null);
+    if (wqiValues.length) {
+        const avg = wqiValues.reduce((s, v) => s + v, 0) / wqiValues.length;
+        card2Value.textContent = avg.toFixed(2);
+    } else {
+        card2Value.textContent = "—";
+    }
+
+    let potable = 0;
+    let notPotable = 0;
+    rows.forEach(r => {
+        const p = getModelPredictionForRow(r, potModel);
+        if (p.potabilityStatus === "Potable Water" || p.potabilityStatus === "Potable") potable++;
+        else if (p.potabilityStatus === "Non-Potable Water" || p.potabilityStatus === "Not Potable") notPotable++;
+    });
+
+    card3Icon.textContent = "✅";
+    card3Label.textContent = "Potable Water";
+    card3Value.textContent = potable;
+    card3Sub.textContent = potModel;
+
+    card4Icon.textContent = "⚠️";
+    card4Label.textContent = "Non-Potable Water";
+    card4Value.textContent = notPotable;
+    card4Sub.textContent = potModel;
+}
+
+function renderModelPerformance() {
+    const wqiCard = document.getElementById("wqiPerfCard");
+    const potCard = document.getElementById("potPerfCard");
+    const modelGrid = document.getElementById("modelGrid");
+    const perfBox = document.getElementById("performanceBox");
+    const perfDesc = document.getElementById("perfModelDescription");
+
+    if (wqiCard) wqiCard.style.display = "block";
+    if (potCard) potCard.style.display = "block";
+    if (modelGrid) modelGrid.style.gridTemplateColumns = "repeat(auto-fit, minmax(340px, 1fr))";
+
+    if (perfDesc) {
+        perfDesc.innerHTML = selectedModel
+            ? `Showing evaluation metrics for all existing models on held-out test data. Highlighted model from Prediction page: <span class="model-tag">${esc(selectedModel)}</span>.`
+            : "Showing evaluation metrics for all existing models on held-out test data.";
+    }
+
+    const metrics = modelInfo && modelInfo.metrics ? modelInfo.metrics : {};
+    const wqiMetrics = metrics.wqi_regression || {};
+    const potMetrics = metrics.potability_classification || {};
+
+    const wqiNames = Array.from(new Set([...WQI_MODELS, ...Object.keys(wqiMetrics)]));
+    document.getElementById("wqiModelsBody").innerHTML = wqiNames.map(function(name) {
+        const m = wqiMetrics[name] || {};
+        const highlighted = isHighlightedModel(name, selectedModel);
+        const rowCls = highlighted ? "selected-model-row" : "";
+        const badge = highlighted ? ` <span class="best-badge">Selected</span>` : "";
+        return `
+            <tr class="${rowCls}">
+                <td>${esc(name)}${badge}</td>
+                <td class="metric-good">${formatMetric(m.R2)}</td>
+                <td>${formatMetric(m.RMSE)}</td>
+                <td>${formatMetric(m.MAE)}</td>
+            </tr>
+        `;
+    }).join("");
+
+    const potNames = Array.from(new Set([...POTABILITY_MODELS, ...Object.keys(potMetrics)]));
+    document.getElementById("potModelsBody").innerHTML = potNames.map(function(name) {
+        const m = potMetrics[name] || {};
+        const highlighted = isHighlightedModel(name, selectedModel);
+        const rowCls = highlighted ? "selected-model-row" : "";
+        const badge = highlighted ? ` <span class="best-badge">Selected</span>` : "";
+        return `
+            <tr class="${rowCls}">
+                <td>${esc(name)}${badge}</td>
+                <td class="metric-good">${percentage(m.accuracy)}</td>
+                <td>${percentage(m.precision_weighted)}</td>
+                <td>${percentage(m.recall_weighted)}</td>
+                <td class="metric-good">${percentage(m.f1_weighted)}</td>
+            </tr>
+        `;
+    }).join("");
+
+    if (perfBox) {
+        const bestWqi = modelInfo && modelInfo.best_wqi_model ? modelInfo.best_wqi_model : "N/A";
+        const bestPot = modelInfo && modelInfo.best_potability_model ? modelInfo.best_potability_model : "N/A";
+        perfBox.innerHTML = `
+            <h3>All Models Displayed</h3>
+            <p>
+                <strong>Highlighted from Prediction page:</strong> ${esc(selectedModel || "None")}<br>
+                <strong>Best WQI Model (held-out R²):</strong> ${esc(bestWqi)} |
+                <strong>Best Potability Model (held-out weighted F1):</strong> ${esc(bestPot)}
+            </p>
+        `;
+    }
+}
+
+function isHighlightedColumn(col) {
+    if (col.startsWith("WQI - ")) {
+        return isHighlightedModel(col.slice(6), selectedModel);
+    }
+    if (col.startsWith("Potability - ")) {
+        return isHighlightedModel(col.slice(13), selectedModel);
+    }
+    if (col === "Predicted WQI" || col === "Predicted WQI Status" || col === "Predicted Potability" || col === "Potability Status" || col === "Potability Confidence") {
+        const rowModel = rows.length ? rows[0]["Selected Model"] : "";
+        return isHighlightedModel(rowModel, selectedModel);
+    }
+    return false;
+}
+
+function filteredRows() {
+    const input = document.getElementById("search");
+    const query = input ? input.value.toLowerCase().trim() : "";
+
+    let output = rows.filter(function(row) {
+        if (!query) return true;
+        const searchable = JSON.stringify(row);
+        return searchable.toLowerCase().includes(query);
+    });
+
+    if (sortColumn) {
+        output.sort(function(a, b) {
+            const av = numberValue(a[sortColumn]);
+            const bv = numberValue(b[sortColumn]);
+
+            if (av !== null && bv !== null) {
+                return sortAscending ? av - bv : bv - av;
+            }
+            const as = String(a[sortColumn] ?? "");
+            const bs = String(b[sortColumn] ?? "");
+            return sortAscending ? as.localeCompare(bs) : bs.localeCompare(as);
+        });
+    }
+
+    return output;
+}
+
+function renderTable() {
+    const data = filteredRows();
+    const box = document.getElementById("table");
+    const count = document.getElementById("resultCount");
+
+    if (count) {
+        count.textContent = `${data.length} of ${rows.length} rows displayed (all models)` + (selectedModel ? ` • Highlighted: ${selectedModel}` : "");
+    }
+
+    if (!data.length) {
+        box.innerHTML = `
+            <div class="empty" style="text-align:center; padding:40px 20px;">
+                <div style="font-size:35px;">🔍</div>
+                <p style="color:var(--muted); font-size:14px;">No matching prediction results found.</p>
+            </div>
+        `;
+        return;
+    }
+
+    const allCols = Object.keys(data[0]);
+    const hasAllWqiCols = allCols.some(c => c.startsWith("WQI - "));
+    const hasAllPotCols = allCols.some(c => c.startsWith("Potability - "));
+
+    const baseCols = allCols.filter(function(col) {
+        if (col.startsWith("WQI - ") || col.startsWith("Potability - ")) return false;
+        if (col === "Predicted WQI" || col === "Predicted WQI Status") return false;
+        if (col === "Predicted Potability" || col === "Potability Status" || col === "Potability Confidence") return false;
+        if (col === "Selected Model") return false;
+        return true;
+    });
+
+    const wqiCols = allCols.filter(c => c.startsWith("WQI - "));
+    const potCols = allCols.filter(c => c.startsWith("Potability - "));
+    const fallbackCols = [];
+    if (!hasAllWqiCols) {
+        if (allCols.includes("Predicted WQI")) fallbackCols.push("Predicted WQI");
+        if (allCols.includes("Predicted WQI Status")) fallbackCols.push("Predicted WQI Status");
+    }
+    if (!hasAllPotCols) {
+        if (allCols.includes("Predicted Potability")) fallbackCols.push("Predicted Potability");
+        if (allCols.includes("Potability Status")) fallbackCols.push("Potability Status");
+        if (allCols.includes("Potability Confidence")) fallbackCols.push("Potability Confidence");
+    }
+
+    const displayCols = [...baseCols, ...wqiCols, ...potCols, ...fallbackCols];
+
+    let html = `
+        <table class="model-table">
+            <thead>
+                <tr>
+    `;
+
+    displayCols.forEach(function(column) {
+        const highlighted = isHighlightedColumn(column);
+        const thCls = highlighted ? ` class="selected-model-col"` : "";
+        const badge = highlighted ? ` <span class="best-badge">Selected</span>` : "";
+        const arrow = sortColumn === column ? (sortAscending ? " ▲" : " ▼") : "";
+        html += `
+            <th${thCls}>
+                <button class="sortBtn" data-col="${esc(column)}" style="background:none; border:none; font-weight:bold; color:inherit; cursor:pointer;">
+                    ${esc(column)}${arrow}${badge}
+                </button>
+            </th>
+        `;
+    });
+
+    html += `
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    data.forEach(function(row) {
+        html += "<tr>";
+
+        displayCols.forEach(function(column) {
+            const highlighted = isHighlightedColumn(column);
+            const tdCls = highlighted ? ` class="selected-model-col"` : "";
+            let value = row[column];
+            let cellContent = "";
+
+            if (column.startsWith("WQI - ") || column === "Predicted WQI") {
+                const n = numberValue(value);
+                cellContent = n !== null ? `<b>${n.toFixed(2)}</b>` : "—";
+            } else if (column === "Predicted WQI Status") {
+                cellContent = value ? wqiBadge(value) : "—";
+            } else if (column.startsWith("Potability - ") || column === "Predicted Potability" || column === "Potability Status") {
+                const st = getPotabilityStatus(value);
+                cellContent = st !== "Unavailable" ? potabilityBadge(st) : "—";
+            } else if (column === "Potability Confidence") {
+                const n = numberValue(value);
+                cellContent = n !== null ? `${n.toFixed(2)}%` : "—";
+            } else {
+                if (typeof value === "number" && Number.isFinite(value)) {
+                    value = Number.isInteger(value) ? value : value.toFixed(2);
+                }
+                cellContent = esc(value);
+            }
+
+            html += `<td${tdCls}>${cellContent}</td>`;
+        });
+
+        html += "</tr>";
+    });
+
+    html += `
+            </tbody>
+        </table>
+    `;
+
+    box.innerHTML = html;
+
+    box.querySelectorAll(".sortBtn").forEach(function(button) {
+        button.onclick = function() {
+            const column = button.dataset.col;
+            if (sortColumn === column) {
+                sortAscending = !sortAscending;
+            } else {
+                sortColumn = column;
+                sortAscending = true;
+            }
+            renderTable();
+        };
+    });
+}
+
+let availableWqiModels = [];
+let availablePotModels = [];
+
+function drawBarChart(canvasId, labels, values, highlightColor) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const parentWidth = canvas.parentElement ? canvas.parentElement.clientWidth - 40 : 360;
+    const width = Math.max(rect.width || parentWidth || 360, 260);
+    const height = 240;
+
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = "100%";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    const maxValue = Math.max(...values, 1);
+    const left = 45;
+    const right = 20;
+    const top = 25;
+    const bottom = 45;
+    const chartWidth = width - left - right;
+    const chartHeight = height - top - bottom;
+
+    // Grid lines
+    ctx.strokeStyle = "#e5eef3";
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) {
+        const y = top + (chartHeight / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(width - right, y);
+        ctx.stroke();
+
+        ctx.fillStyle = "#78909c";
+        ctx.font = "11px Arial";
+        ctx.textAlign = "right";
+        const val = Math.round(maxValue - (maxValue / 4) * i);
+        ctx.fillText(val, left - 8, y + 4);
+    }
+
+    const step = chartWidth / values.length;
+    const barWidth = Math.min(step * 0.55, 65);
+
+    values.forEach(function(value, index) {
+        const barHeight = (value / maxValue) * chartHeight;
+        const x = left + index * step + (step - barWidth) / 2;
+        const y = height - bottom - barHeight;
+
+        const gradient = ctx.createLinearGradient(0, y, 0, height - bottom);
+        if (highlightColor) {
+            gradient.addColorStop(0, "#005f8f");
+            gradient.addColorStop(1, "#0077b6");
+        } else {
+            gradient.addColorStop(0, "#0077b6");
+            gradient.addColorStop(1, "#00a896");
+        }
+
+        ctx.fillStyle = gradient;
+        ctx.fillRect(x, y, barWidth, barHeight);
+
+        // Value on top
+        ctx.fillStyle = "#17324d";
+        ctx.font = "bold 12px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText(value, x + barWidth / 2, Math.max(y - 6, 15));
+
+        // Label below
+        ctx.fillStyle = "#607d8b";
+        ctx.font = "10.5px Arial";
+        ctx.fillText(labels[index], x + barWidth / 2, height - bottom + 20);
+    });
+}
+
+function getAllGraphModels() {
+    const wqiSet = new Set(availableWqiModels);
+    const potSet = new Set(availablePotModels);
+    if (rows.length) {
+        Object.keys(rows[0]).forEach(function(col) {
+            if (col.startsWith("WQI - ")) wqiSet.add(col.slice(6));
+            if (col.startsWith("Potability - ")) potSet.add(col.slice(13));
+        });
+    }
+    return {
+        wqi: Array.from(wqiSet),
+        pot: Array.from(potSet),
+    };
+}
+
+function makeCanvasId(prefix, modelName) {
+    return prefix + "_" + modelName.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+}
+
+function drawCharts() {
+    const wqiGrid = document.getElementById("wqiChartsGrid");
+    const potGrid = document.getElementById("potChartsGrid");
+    const desc = document.getElementById("chartSectionDescription");
+    if (!wqiGrid || !potGrid) return;
+
+    const { wqi: wqiModels, pot: potModels } = getAllGraphModels();
+
+    if (desc) {
+        desc.innerHTML = selectedModel
+            ? `Showing prediction distribution graphs for all ${wqiModels.length + potModels.length} loaded models. Highlighted: <span class="model-tag">${esc(selectedModel)}</span>.`
+            : `Showing prediction distribution graphs for all ${wqiModels.length + potModels.length} loaded models.`;
+    }
+
+    if (!rows.length) {
+        wqiGrid.innerHTML = `<div class="card"><p class="small">No prediction data available to chart yet. Upload a dataset or run predictions first.</p></div>`;
+        potGrid.innerHTML = "";
+        return;
+    }
+
+    wqiGrid.innerHTML = wqiModels.map(function(modelName) {
+        const highlighted = isHighlightedModel(modelName, selectedModel);
+        const cls = highlighted ? "card chart-container selected-chart-card" : "card chart-container";
+        const badge = highlighted ? ` <span class="best-badge">Selected</span>` : "";
+        const cid = makeCanvasId("wqiChart", modelName);
+        return `
+            <div class="${cls}">
+                <h3 style="margin-bottom:8px;">📈 Predicted WQI Distribution (${esc(modelName)})${badge}</h3>
+                <canvas id="${cid}"></canvas>
+            </div>
+        `;
+    }).join("");
+
+    potGrid.innerHTML = potModels.map(function(modelName) {
+        const highlighted = isHighlightedModel(modelName, selectedModel);
+        const cls = highlighted ? "card chart-container selected-chart-card" : "card chart-container";
+        const badge = highlighted ? ` <span class="best-badge">Selected</span>` : "";
+        const cid = makeCanvasId("potChart", modelName);
+        return `
+            <div class="${cls}">
+                <h3 style="margin-bottom:8px;">🥤 Potability Prediction (${esc(modelName)})${badge}</h3>
+                <canvas id="${cid}"></canvas>
+            </div>
+        `;
+    }).join("");
+
+    const wqiLabels = ["0–25 (Exc)", "26–50 (Good)", "51–75 (Poor)", "76–100 (V.Poor)", "100+ (Unsuit.)"];
+    wqiModels.forEach(function(modelName) {
+        const values = rows
+            .map(r => getModelPredictionForRow(r, modelName).wqi)
+            .filter(v => v !== null);
+        const counts = [
+            values.filter(v => v <= 25).length,
+            values.filter(v => v > 25 && v <= 50).length,
+            values.filter(v => v > 50 && v <= 75).length,
+            values.filter(v => v > 75 && v <= 100).length,
+            values.filter(v => v > 100).length,
+        ];
+        drawBarChart(makeCanvasId("wqiChart", modelName), wqiLabels, counts, isHighlightedModel(modelName, selectedModel));
+    });
+
+    potModels.forEach(function(modelName) {
+        let potable = 0;
+        let notPotable = 0;
+        rows.forEach(function(r) {
+            const p = getModelPredictionForRow(r, modelName);
+            if (p.potabilityStatus === "Potable Water" || p.potabilityStatus === "Potable") potable++;
+            else if (p.potabilityStatus === "Non-Potable Water" || p.potabilityStatus === "Not Potable") notPotable++;
+        });
+        drawBarChart(makeCanvasId("potChart", modelName), ["Potable Water", "Non-Potable Water"], [potable, notPotable], isHighlightedModel(modelName, selectedModel));
+    });
+}
+
+async function loadModelInfo() {
+    try {
+        const response = await fetch("/api/model-info", { cache: "no-store" });
+        if (response.ok) {
+            modelInfo = await response.json();
+        }
+    } catch (e) {
+        console.error("Model info load error:", e);
+    }
+}
+
+function renderScreeningSection(screeningAnalyses) {
+    const container = document.getElementById("screeningSection");
+    if (!container) return;
+
+    let entry = null;
+    let sourceLabel = "";
+
+    // Prefer the latest manual prediction if the user just ran one on the Prediction page
+    try {
+        const raw = localStorage.getItem("lastManualPrediction");
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.screening) {
+                entry = {
+                    selected_model: parsed.selected_model,
+                    predicted_wqi: parsed["Predicted WQI"],
+                    predicted_wqi_status: parsed["Predicted WQI Status"],
+                    calculated_wqi: parsed["Calculated WQI"],
+                    calculated_wqi_status: parsed["Calculated WQI Status"],
+                    screening: parsed.screening,
+                    training_range_check: parsed.training_range_check || { has_ood: false, ood_parameters: [] },
+                    reliability_warning: parsed.reliability_warning,
+                    conflict_warning: parsed.conflict_warning,
+                };
+                sourceLabel = "Latest Manual Prediction";
+            }
+        }
+    } catch (e) {
+        console.warn("Could not parse lastManualPrediction:", e);
+    }
+
+    // Otherwise display the first row of uploaded dataset results
+    if (!entry && Array.isArray(screeningAnalyses) && screeningAnalyses.length > 0) {
+        entry = screeningAnalyses[0];
+        sourceLabel = screeningAnalyses.length === 1
+            ? "Uploaded Sample"
+            : `Uploaded Dataset — Row 1 of ${screeningAnalyses.length} (see table below for all rows)`;
+    }
+
+    if (!entry || !entry.screening) {
+        container.style.display = "none";
+        container.innerHTML = "";
+        return;
+    }
+
+    const scr = entry.screening;
+    const ood = entry.training_range_check || { has_ood: false, ood_parameters: [] };
+    const oodMap = {};
+    (ood.ood_parameters || []).forEach(function(item) {
+        oodMap[item.parameter] = item;
+    });
+
+    const scrCls = scr.screening_passed ? "status-potable" : "status-not-potable";
+    const scrNoticeCls = scr.screening_passed ? "success" : "error";
+    const failedText = scr.failed_parameters && scr.failed_parameters.length
+        ? scr.failed_parameters.join(", ")
+        : "None";
+
+    const conflictHtml = entry.conflict_warning
+        ? `<div class="status error" style="margin-top:12px;">⚠️ ${esc(entry.conflict_warning)}</div>`
+        : "";
+
+    const reliabilityHtml = entry.reliability_warning
+        ? `<div class="status warning" style="margin-top:12px;">⚠️ ${esc(entry.reliability_warning)}</div>`
+        : "";
+
+    const paramRows = (scr.parameter_analysis || []).map(function(row) {
+        const valText = row.value !== null && row.value !== undefined
+            ? `${row.value}${row.unit ? " " + row.unit : ""}`
+            : "N/A";
+        const statusCls = row.status === "Normal" ? "status-potable" : "status-not-potable";
+        const oodItem = oodMap[row.parameter];
+        const rangeText = oodItem
+            ? `Out of range (${oodItem.train_min}–${oodItem.train_max})`
+            : "In range";
+        const rangeStyle = oodItem ? "color:#8a6500; font-weight:bold;" : "color:#137333; font-weight:bold;";
+        return `
+            <tr>
+                <td><strong>${esc(row.parameter)}</strong></td>
+                <td>${esc(valText)}</td>
+                <td>${esc(row.threshold)}</td>
+                <td><span class="status-badge ${statusCls}">${esc(row.status)}</span></td>
+                <td style="${rangeStyle}">${esc(rangeText)}</td>
+            </tr>
+        `;
+    }).join("");
+
+    container.style.display = "block";
+    container.innerHTML = `
+        <div class="card">
+            <h2 style="margin-bottom:6px;">🧪 Potability Screening &amp; Model Reliability Analysis</h2>
+            <p class="small" style="margin-top:0;">${esc(sourceLabel)}</p>
+
+            <div class="model-table-wrap">
+                <table class="model-table">
+                    <tbody>
+                        <tr>
+                            <td><strong>Selected Model</strong></td>
+                            <td><span class="model-tag">${esc(entry.selected_model || selectedModel || "N/A")}</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Predicted WQI</strong></td>
+                            <td>${entry.predicted_wqi !== null && entry.predicted_wqi !== undefined ? `<strong>${formatMetric(entry.predicted_wqi)}</strong>` : "N/A"}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Water Quality Status</strong></td>
+                            <td>${entry.predicted_wqi_status ? wqiBadge(entry.predicted_wqi_status) : "N/A"}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Calculated WAWQI (Reference)</strong></td>
+                            <td>${entry.calculated_wqi !== null && entry.calculated_wqi !== undefined ? `${formatMetric(entry.calculated_wqi)} ${wqiBadge(entry.calculated_wqi_status)}` : "N/A"}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Potability Screening Result</strong></td>
+                            <td><span class="status-badge ${scrCls}">${esc(scr.screening_result)}</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Failed Parameters (${scr.failed_count || 0})</strong></td>
+                            <td>${esc(failedText)}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            ${conflictHtml}
+            ${reliabilityHtml}
+
+            <h3 style="margin-top:18px; margin-bottom:6px;">📋 Parameter-wise Analysis</h3>
+            <div class="model-table-wrap">
+                <table class="model-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Entered Value</th>
+                            <th>Reference Threshold</th>
+                            <th>Status</th>
+                            <th>Training Range</th>
+                        </tr>
+                    </thead>
+                    <tbody>${paramRows}</tbody>
+                </table>
+            </div>
+            <p class="small" style="margin-top:10px; margin-bottom:0;">${esc(scr.disclaimer || "")}</p>
+        </div>
+    `;
+}
+
+async function loadResults() {
+    const status = document.getElementById("status");
+    status.innerHTML = `<div class="status warning">⏳ Loading AquaTrace results and model performance...</div>`;
+
+    try {
+        await loadModelInfo();
+
+        const response = await fetch("/api/results", { cache: "no-store" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+
+        const data = await response.json();
+        rows = Array.isArray(data.rows) ? data.rows : [];
+        availableWqiModels = Array.isArray(data.available_wqi_models) ? data.available_wqi_models : [];
+        availablePotModels = Array.isArray(data.available_potability_models) ? data.available_potability_models : [];
+        const screeningAnalyses = Array.isArray(data.screening_analyses) ? data.screening_analyses : [];
+
+        if (!rows.length) {
+            status.innerHTML = `<div class="status warning">📂 No prediction results available yet. Please run a prediction or upload a dataset first.</div>`;
+        } else {
+            status.innerHTML = `<div class="status success">✅ Successfully loaded <strong>${rows.length}</strong> prediction result${rows.length === 1 ? "" : "s"}.</div>`;
+        }
+
+        // Determine highlighted model selected on the Prediction page
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlModel = urlParams.get("model");
+        const savedModel = sessionStorage.getItem("selectedModel") || localStorage.getItem("selectedModel");
+
+        if (urlModel) {
+            selectedModel = urlModel;
+        } else if (savedModel) {
+            selectedModel = savedModel;
+        } else if (rows.length && rows[0]["Selected Model"]) {
+            selectedModel = rows[0]["Selected Model"];
+        } else {
+            selectedModel = "Random Forest Regressor";
+        }
+
+        renderScreeningSection(screeningAnalyses);
+        updateDownloadLinks();
+        updateSummary();
+        renderModelPerformance();
+        drawCharts();
+        renderTable();
+
+    } catch (error) {
+        console.error("Results load error:", error);
+        status.innerHTML = `<div class="status error">❌ Could not load prediction results. Please ensure the Flask backend is running.</div>`;
+    }
+}
+
+document.getElementById("search").addEventListener("input", renderTable);
+window.addEventListener("resize", function() {
+    if (rows.length) drawCharts();
+});
+
+loadResults();
+</script>
+
+</body>
+</html>

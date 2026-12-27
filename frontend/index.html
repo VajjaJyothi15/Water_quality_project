@@ -1,0 +1,399 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>AquaTrace - AI Water Quality Monitoring</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">💧 AquaTrace</div>
+
+
+<div>
+    <a href="/">Home</a>
+    <a href="/dataset.html">Dataset</a>
+    <a href="/prediction.html">Prediction</a>
+    <a href="/results.html">Results</a>
+    <a href="/about.html">About</a>
+</div>
+
+
+</nav>
+
+<main class="container">
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <h1>AI-Powered Water Quality Monitoring</h1>
+
+    <p>
+        AquaTrace is an intelligent water-quality monitoring and
+        prediction system that uses machine learning to analyze
+        water parameters, predict Water Quality Index (WQI),
+        and determine water potability.
+    </p>
+
+    <div class="actions">
+
+        <a class="download-btn" href="/prediction.html">
+            🔍 Make a Prediction
+        </a>
+
+        <a class="download-btn secondary" href="/dataset.html">
+            📊 Explore Dataset
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="card">
+
+    <h2>🌊 What is AquaTrace?</h2>
+
+    <p>
+        AquaTrace provides an easy-to-use platform for analyzing
+        water-quality data using artificial intelligence and
+        machine learning.
+    </p>
+
+    <p>
+        Users can enter individual water-quality measurements
+        or upload CSV and Excel datasets. The system processes
+        the data and provides predictions through an interactive
+        results dashboard.
+    </p>
+
+</section>
+
+
+<!-- KEY FEATURES -->
+
+<section>
+
+    <h2 class="section-title">✨ Key Features</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>💧 Water Quality Analysis</h3>
+
+            <p>
+                Analyze important physical and chemical
+                water-quality parameters.
+            </p>
+        </div>
+
+
+        <div class="card">
+            <h3>🤖 Machine Learning</h3>
+
+            <p>
+                Uses Random Forest machine-learning models
+                for WQI regression and potability classification.
+            </p>
+        </div>
+
+
+        <div class="card">
+            <h3>📈 WQI Prediction</h3>
+
+            <p>
+                Predict the Water Quality Index and classify
+                water quality into meaningful categories.
+            </p>
+        </div>
+
+
+        <div class="card">
+            <h3>✅ Potability Prediction</h3>
+
+            <p>
+                Predict whether the analyzed water is
+                potable or not potable.
+            </p>
+        </div>
+
+
+        <div class="card">
+            <h3>📁 Flexible Dataset Upload</h3>
+
+            <p>
+                Upload CSV, XLSX or XLS files containing
+                water-quality measurements.
+            </p>
+        </div>
+
+
+        <div class="card">
+            <h3>🧩 Missing Data Handling</h3>
+
+            <p>
+                Missing parameters can be handled using
+                median imputation from the saved preprocessing
+                pipeline.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ML PIPELINE -->
+
+<section class="card">
+
+    <h2>🔄 How AquaTrace Works</h2>
+
+    <p class="small">
+        The complete machine-learning workflow used by AquaTrace.
+    </p>
+
+
+    <div class="pipeline">
+
+        <div class="pipeline-step">
+            <div class="pipeline-icon">📥</div>
+            <h3>1. Data Input</h3>
+            <p>
+                Enter water-quality values or upload
+                CSV / Excel data.
+            </p>
+        </div>
+
+
+        <div class="pipeline-arrow">→</div>
+
+
+        <div class="pipeline-step">
+            <div class="pipeline-icon">🔍</div>
+            <h3>2. Validation</h3>
+            <p>
+                Check water-quality parameters,
+                file format and usable values.
+            </p>
+        </div>
+
+
+        <div class="pipeline-arrow">→</div>
+
+
+        <div class="pipeline-step">
+            <div class="pipeline-icon">⚙️</div>
+            <h3>3. Preprocessing</h3>
+            <p>
+                Numeric conversion, median imputation
+                and standard scaling.
+            </p>
+        </div>
+
+
+        <div class="pipeline-arrow">→</div>
+
+
+        <div class="pipeline-step">
+            <div class="pipeline-icon">🧪</div>
+            <h3>4. Features</h3>
+            <p>
+                Eight water-quality parameters are
+                prepared for the ML models.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="pipeline">
+
+        <div class="pipeline-step model-step">
+            <div class="pipeline-icon">🌳</div>
+
+            <h3>5. WQI Model</h3>
+
+            <p>
+                Random Forest Regressor predicts
+                the numerical WQI value.
+            </p>
+        </div>
+
+
+        <div class="pipeline-arrow">→</div>
+
+
+        <div class="pipeline-step model-step">
+            <div class="pipeline-icon">🌳</div>
+
+            <h3>6. Potability Model</h3>
+
+            <p>
+                Random Forest Classifier predicts
+                water potability.
+            </p>
+        </div>
+
+
+        <div class="pipeline-arrow">→</div>
+
+
+        <div class="pipeline-step result-step">
+            <div class="pipeline-icon">📊</div>
+
+            <h3>7. Results</h3>
+
+            <p>
+                WQI, water-quality category,
+                potability and confidence are displayed.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PARAMETERS -->
+
+<section class="card">
+
+    <h2>🧪 Water Quality Parameters</h2>
+
+    <p>
+        AquaTrace uses the following eight parameters for
+        machine-learning prediction:
+    </p>
+
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>pH</h3>
+            <p>Measures the acidity or alkalinity of water.</p>
+        </div>
+
+        <div class="card">
+            <h3>Dissolved Oxygen</h3>
+            <p>Indicates the amount of oxygen available in water.</p>
+        </div>
+
+        <div class="card">
+            <h3>BOD</h3>
+            <p>Represents biodegradable organic pollution.</p>
+        </div>
+
+        <div class="card">
+            <h3>COD</h3>
+            <p>Measures chemically oxidizable pollutants.</p>
+        </div>
+
+        <div class="card">
+            <h3>TDS</h3>
+            <p>Measures dissolved substances present in water.</p>
+        </div>
+
+        <div class="card">
+            <h3>Electrical Conductivity</h3>
+            <p>Indicates the water's ability to conduct electricity.</p>
+        </div>
+
+        <div class="card">
+            <h3>Nitrate Nitrogen</h3>
+            <p>Helps identify nutrient pollution in water.</p>
+        </div>
+
+        <div class="card">
+            <h3>Turbidity</h3>
+            <p>Measures the cloudiness or suspended particles in water.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- OUTPUTS -->
+
+<section class="card">
+
+    <h2>📊 What You Get</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Water Quality Index</h3>
+            <p>
+                A numerical WQI prediction representing
+                overall water quality.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Water Quality Status</h3>
+            <p>
+                Excellent, Good, Poor or Very Poor.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Potability</h3>
+            <p>
+                Predicted potable or not potable status.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Confidence</h3>
+            <p>
+                Classification confidence is displayed
+                when available.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="hero">
+
+    <h2>Ready to Analyze Your Water Data?</h2>
+
+    <p>
+        Enter your water-quality parameters or upload a dataset
+        and let AquaTrace generate machine-learning predictions.
+    </p>
+
+    <a class="download-btn" href="/prediction.html">
+        🚀 Start Prediction
+    </a>
+
+</section>
+
+
+</main>
+
+<footer>
+    💧 AquaTrace — AI-Powered Water Quality Monitoring & Prediction
+</footer>
+
+</body>
+</html>
